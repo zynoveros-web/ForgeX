@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
+  build-cli:
     strategy:
       fail-fast: false
       matrix:
@@ -22,3 +22,12 @@ jobs:
         run: dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
       - name: Run sample
         run: dotnet run --project src/ForgeX.Cli --configuration Release -- run examples/hello/main.fgx
+  build-windows-studio:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Build ForgeX Studio
+        run: dotnet build src/ForgeX.Studio/ForgeX.Studio.csproj -c Release
