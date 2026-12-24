@@ -30,7 +30,7 @@ fn main() {
 
 This is an interpreter preview, not yet a native-code compiler. Type annotations are checked during execution, not by a complete static type checker. The current debugger traces statements and variable snapshots; it does not yet provide breakpoints, call-stack navigation, or a graphical debugger.
 
-The desktop IDE, package manager, native code generation, module system, full standard library, and web/mobile/game targets are not included yet.
+The Windows Studio prototype is now in the development branch: editor, `.fgx` open/save, Run, and statement/variable trace. It still requires successful Windows CI and packaged-install testing. Breakpoints, pause/continue, call-stack navigation, watches, package manager, native code generation, module system, full standard library, and web/mobile/game targets are not included yet.
 
 ## Build from source
 
