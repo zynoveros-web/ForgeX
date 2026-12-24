@@ -1,7 +1,13 @@
 using ForgeX.Core;
-const string version="0.1.0-preview.1";
+using System.Diagnostics;
+const string version="0.2.0-preview.1";
 var a=args.ToList();
-if(a.Count==0||a[0] is "studio" or "ide"){Console.WriteLine("ForgeX Studio is planned for the next milestone. Try 'fgx help'.");return;}
+if(a.Count==0||a[0] is "studio" or "ide"){
+ var studio=Path.Combine(AppContext.BaseDirectory,"ForgeX.Studio.exe");
+ if(!OperatingSystem.IsWindows()){Console.Error.WriteLine("ForgeX Studio is currently available on Windows only.");Environment.ExitCode=2;return;}
+ if(!File.Exists(studio)){Console.Error.WriteLine("ForgeX Studio is not installed. Build or reinstall ForgeX Studio.");Environment.ExitCode=2;return;}
+ Process.Start(new ProcessStartInfo(studio){UseShellExecute=true});return;
+}
 string cmd=a[0].ToLowerInvariant();
 try{
  switch(cmd){
