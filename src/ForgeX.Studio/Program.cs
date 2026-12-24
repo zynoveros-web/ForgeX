@@ -40,8 +40,8 @@ sealed class StudioWindow : Form
 
         var split = new SplitContainer
         {
-            Dock = DockStyle.Fill, Orientation = Orientation.Horizontal,
-            SplitterDistance = 490
+            Dock = DockStyle.Fill, Size = new Size(1100, 680),
+            Orientation = Orientation.Horizontal, SplitterDistance = 490
         };
         split.Panel1.Controls.Add(editor);
         split.Panel2.Controls.Add(output);
