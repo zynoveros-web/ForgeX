@@ -14,7 +14,7 @@
 
 ForgeX now has its first executable preview: a lexer, parser, interpreter, command-line interface, project scaffolder, syntax checker, and statement-step debugger foundation.
 
-> Honest status: this is an early interpreter preview, not a production compiler. The standalone graphical IDE, native code generation, full static type checker, package manager, and desktop/mobile/web/game targets are not shipped yet. See the implementation status document for the verified feature list.
+> Honest status: this is an early interpreter preview with a first Windows Studio prototype under active validation. It is not a production compiler. Native code generation, full static type checking, package management, and desktop/mobile/web/game backends are not shipped yet. See the implementation status document for verified boundaries.
 
 ## Quick start
 
@@ -53,6 +53,10 @@ fn main() {
 
 From a source checkout, prefix commands with dotnet run --project src/ForgeX.Cli --.
 
+## ForgeX Studio (Windows prototype)
+
+The current development branch includes a Windows desktop editor prototype with `.fgx` open/save, drag-and-drop file opening, Run, and a statement/variable debug trace. It is built with Windows Forms and is not yet a stable packaged release. Breakpoints, pause/continue, call-stack navigation, and live variable watches remain future work.
+
 ## Debugger foundation
 
 The preview's debug command reports source lines, executed statements, and variable snapshots. Breakpoints, call-stack inspection, watches, and graphical debugging are planned.
@@ -66,7 +70,7 @@ The PowerShell bootstrapper is at scripts/install.ps1. It downloads a published 
 - [x] 0.1 lexer, parser, interpreter, CLI
 - [x] 0.1 project scaffolder and statement-step trace
 - [ ] 0.2 automated tests and language refinements
-- [ ] 0.3 ForgeX Studio desktop IDE
+- [x] 0.3 ForgeX Studio Windows editor prototype (validation pending)
 - [ ] 0.4 integrated debugger with breakpoints and variables
 - [ ] 0.5 Windows installer, .fgx association, signed releases
 - [ ] 0.6 bytecode/native compiler and package manager
