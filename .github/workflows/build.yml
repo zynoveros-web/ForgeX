@@ -38,6 +38,9 @@ jobs:
         run: dotnet publish src/ForgeX.Cli/ForgeX.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/win-x64
       - name: Publish self-contained ForgeX Studio
         run: dotnet publish src/ForgeX.Studio/ForgeX.Studio.csproj -c Release -r win-x64 --self-contained true -o artifacts/win-x64
+      - name: Include Windows uninstaller
+        run: Copy-Item scripts/uninstall.ps1 artifacts/win-x64/uninstall.ps1
+        shell: pwsh
       - name: Package Windows distribution
         run: Compress-Archive -Path artifacts/win-x64/* -DestinationPath artifacts/ForgeX-win-x64.zip
         shell: pwsh
