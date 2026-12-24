@@ -3,7 +3,8 @@ using System.Drawing;
 using System.Text;
 
 ApplicationConfiguration.Initialize();
-Application.Run(new StudioWindow());
+var startupFile = Environment.GetCommandLineArgs().Skip(1).FirstOrDefault();
+Application.Run(new StudioWindow(startupFile));
 
 sealed class StudioWindow : Form
 {
@@ -20,7 +21,7 @@ sealed class StudioWindow : Form
         BorderStyle = BorderStyle.None
     };
 
-    public StudioWindow()
+    public StudioWindow(string? startupFile)
     {
         Text = "ForgeX Studio";
         Width = 1150; Height = 760; MinimumSize = new Size(800, 500);
@@ -50,6 +51,8 @@ sealed class StudioWindow : Form
 
         editor.Text = "fn main() {\r\n    let message: String = \"Hello from ForgeX Studio!\"\r\n    println(message)\r\n}\r\n";
         output.Text = "ForgeX Studio preview is ready. Open or create a .fgx file, then press Run.";
+        if (!string.IsNullOrWhiteSpace(startupFile) && File.Exists(startupFile))
+            LoadFile(startupFile);
 
         AllowDrop = true;
         DragEnter += (_, e) =>
