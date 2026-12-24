@@ -8,7 +8,7 @@ public sealed class ForgeXEngine
  enum K { Eof,NewLine,Id,Number,String,Let,Var,Fn,If,Else,True,False,Null,Print,Println,Return,Plus,Minus,Star,Slash,Percent,Equal,EqEq,BangEq,Less,LessEq,Greater,GreaterEq,Bang,LParen,RParen,LBrace,RBrace,Colon,Comma }
  sealed record Tok(K Kind,string Text,int Line);
  abstract record E(int Line); sealed record Lit(object? Value,int At):E(At); sealed record Name(string Value,int At):E(At); sealed record Unary(K Op,E Right,int At):E(At); sealed record Binary(E Left,K Op,E Right,int At):E(At); sealed record Assign(string Name,E Value,int At):E(At); sealed record Call(string Name,IReadOnlyList<E> Args,int At):E(At);
- abstract record S(int Line); sealed record VarDecl(string Name,string? Type,E Value,int At):S(At); sealed record ExprStmt(E Value,int At):S(At); sealed record Block(IReadOnlyList<S> Items,int At):S(At); sealed record IfStmt(E Condition,S Then,S? Else,int At):S(At); sealed record Function(string Name,Block Body,int At):S(At); sealed record ReturnStmt(E? Value,int At):S(At);
+ abstract record S(int Line); sealed record VarDecl(string Name,string? Type,E Value,bool Mutable,int At):S(At); sealed record ExprStmt(E Value,int At):S(At); sealed record Block(IReadOnlyList<S> Items,int At):S(At); sealed record IfStmt(E Condition,S Then,S? Else,int At):S(At); sealed record Function(string Name,Block Body,int At):S(At); sealed record ReturnStmt(E? Value,int At):S(At);
  sealed class Lexer(string src)
  {
   readonly List<Tok> ts=[]; int i,line=1; char Peek(int n=0)=>i+n<src.Length?src[i+n]:'\0'; char Next()=>src[i++];
@@ -31,7 +31,7 @@ public sealed class ForgeXEngine
   int p;Tok C=>ts[Math.Min(p,ts.Count-1)];Tok Take()=>ts[p++];bool Match(params K[] ks){if(!ks.Contains(C.Kind))return false;Take();return true;}Tok Need(K k,string m){if(C.Kind!=k)throw new ForgeXException(m,C.Line);return Take();}void Sep(){while(Match(K.NewLine)){}}
   public (List<S>,Dictionary<string,Function>) Parse(){var ss=new List<S>();var fs=new Dictionary<string,Function>();Sep();while(C.Kind!=K.Eof){if(Match(K.Fn)){var f=Fn(ts[p-1].Line);if(!fs.TryAdd(f.Name,f))throw new ForgeXException($"Function '{f.Name}' already exists.",f.Line);}else ss.Add(Statement());Sep();}return(ss,fs);}
   Function Fn(int at){string n=Need(K.Id,"Expected function name.").Text;Need(K.LParen,"Expected '('.");Need(K.RParen,"Preview functions take no parameters.");return new Function(n,ParseBlock(),at);}
-  S Statement(){if(Match(K.Let,K.Var)){var t=ts[p-1];string n=Need(K.Id,"Expected variable name.").Text;string? ty=null;if(Match(K.Colon))ty=Need(K.Id,"Expected type name.").Text;Need(K.Equal,"Expected '='.");return new VarDecl(n,ty,Expression(),t.Line);}
+  S Statement(){if(Match(K.Let,K.Var)){var t=ts[p-1];string n=Need(K.Id,"Expected variable name.").Text;string? ty=null;if(Match(K.Colon))ty=Need(K.Id,"Expected type name.").Text;Need(K.Equal,"Expected '='.");return new VarDecl(n,ty,Expression(),t.Kind==K.Var,t.Line);}
    if(Match(K.If)){var t=ts[p-1];var c=Expression();var yes=ParseBlock();Sep();S? no=Match(K.Else)?ParseBlock():null;return new IfStmt(c,yes,no,t.Line);}
    if(Match(K.Return)){var t=ts[p-1];return new ReturnStmt(C.Kind is K.NewLine or K.RBrace or K.Eof?null:Expression(),t.Line);}
    if(C.Kind==K.LBrace)return ParseBlock();var e=Expression();return new ExprStmt(e,e.Line);}
@@ -53,7 +53,7 @@ public sealed class ForgeXEngine
  public void Check(string source){_ = new Parser(new Lexer(source).Scan()).Parse();}
  public void Run(string source,Action<DebugStep>? debugger=null){vars.Clear();steps=0;trace=debugger;var(ss,fs)=new Parser(new Lexer(source).Scan()).Parse();foreach(var s in ss)Exec(s);if(fs.TryGetValue("main",out var main)){try{Exec(main.Body);}catch(ReturnSignal){}}else if(fs.Count>0)throw new ForgeXException("No fn main() entry point was found.",fs.Values.First().Line);}
  void Exec(S s){steps++;trace?.Invoke(new DebugStep(s.Line,s.GetType().Name,new Dictionary<string,object?>(vars.ToDictionary(x=>x.Key,x=>x.Value.Value))));
-  switch(s){case VarDecl v:if(vars.ContainsKey(v.Name))throw new ForgeXException($"'{v.Name}' already declared.",v.Line);var value=Eval(v.Value);string actual=TypeOf(value);if(v.Type!=null&&!Compatible(v.Type,actual))throw new ForgeXException($"Cannot assign {actual} to {v.Type}.",v.Line);vars[v.Name]=new Slot(value,true,v.Type??actual);break;
+  switch(s){case VarDecl v:if(vars.ContainsKey(v.Name))throw new ForgeXException($"'{v.Name}' already declared.",v.Line);var value=Eval(v.Value);string actual=TypeOf(value);if(v.Type!=null&&!Compatible(v.Type,actual))throw new ForgeXException($"Cannot assign {actual} to {v.Type}.",v.Line);vars[v.Name]=new Slot(value,v.Mutable,v.Type??actual);break;
    case ExprStmt e:_=Eval(e.Value);break;case Block b:foreach(var x in b.Items)Exec(x);break;
    case IfStmt i:if(Eval(i.Condition)is not bool condition)throw new ForgeXException("if condition must be Bool.",i.Line);if(condition)Exec(i.Then);else if(i.Else!=null)Exec(i.Else);break;
    case ReturnStmt r:throw new ReturnSignal(r.Value==null?null:Eval(r.Value));default:throw new ForgeXException("Unsupported statement.",s.Line);}}
