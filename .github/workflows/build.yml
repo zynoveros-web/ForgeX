@@ -1,0 +1,24 @@
+name: ForgeX build
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build CLI
+        run: dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
+      - name: Run sample
+        run: dotnet run --project src/ForgeX.Cli --configuration Release -- run examples/hello/main.fgx
