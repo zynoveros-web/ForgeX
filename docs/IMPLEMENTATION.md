@@ -2,7 +2,7 @@
 
 ## Executable preview 0.1.0
 
-The first implementation milestone adds a .NET 8 command-line host, lexer, parser, interpreter, main() entry point, variables, basic type annotations, arithmetic and comparison expressions, if/else, print/println, project scaffolding, syntax checking, and statement-level debug tracing with variable snapshots.
+The first implementation milestone adds a .NET 11 command-line host, lexer, parser, interpreter, main() entry point, variables, basic type annotations, arithmetic and comparison expressions, if/else, print/println, project scaffolding, syntax checking, and statement-level debug tracing with variable snapshots.
 
 Example:
 
@@ -34,7 +34,7 @@ The desktop IDE, package manager, native code generation, module system, full st
 
 ## Build from source
 
-Requires the .NET 8 SDK.
+Requires the .NET 11 SDK.
 
 ~~~powershell
 dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release

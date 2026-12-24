@@ -4,7 +4,7 @@
   <h3>One language. Every platform.</h3>
   <p><strong>A programming language becoming a complete developer toolchain: compiler, runtime, debugger, and desktop studio.</strong></p>
   <img src="https://img.shields.io/badge/status-executable%20preview-0EA5E9?style=for-the-badge" alt="Executable preview" />
-  <img src="https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 8" />
+  <img src="https://img.shields.io/badge/.NET-11-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 11" />
   <p><a href="#quick-start">Quick start</a> · <a href="docs/LANGUAGE.md">Language design</a> · <a href="docs/IMPLEMENTATION.md">Implementation status</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
@@ -18,7 +18,7 @@ ForgeX now has its first executable preview: a lexer, parser, interpreter, comma
 
 ## Quick start
 
-Requirements: .NET 8 SDK.
+Requirements: .NET 11 SDK.
 
 ~~~powershell
 git clone https://github.com/zynoveros-web/ForgeX.git
