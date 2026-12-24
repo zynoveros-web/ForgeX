@@ -1,0 +1,29 @@
+import std.ui
+
+app "Counter" {
+    window {
+        title: "FORGEX Counter"
+        size: (500, 350)
+
+        state count: Int = 0
+
+        view {
+            alignment: center
+            spacing: 16
+
+            text("Count: {count}")
+
+            button("Increase") {
+                on_click {
+                    count = count + 1
+                }
+            }
+
+            button("Reset") {
+                on_click {
+                    count = 0
+                }
+            }
+        }
+    }
+}
