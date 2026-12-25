@@ -49,7 +49,7 @@ Create a project:
 ~~~bash
 dotnet run --project src/ForgeX.Cli -- new HelloForgeX
 cd HelloForgeX
-dotnet run --project ../ForgeX/src/ForgeX.Cli -- run main.fgx
+dotnet run --project ../src/ForgeX.Cli -- run main.fgx
 ~~~
 
 ## CLI commands
@@ -78,7 +78,7 @@ cd ForgeX
 bash scripts/install-termux.sh
 ~~~
 
-Then:
+Then run:
 
 ~~~bash
 proot-distro login ubuntu
