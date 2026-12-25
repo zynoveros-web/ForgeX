@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible ForgeX problem.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Search existing issues first. Do not include passwords, tokens, or private information."
+  - type: input
+    id: version
+    attributes:
+      label: ForgeX version
+      description: Output of fgx version.
+      placeholder: "0.2.0-preview.1"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and architecture
+      placeholder: "Windows 11 x64 / Ubuntu ARM64 / Termux + Ubuntu PRoot"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the smallest .fgx program and exact command.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and full error
+    validations:
+      required: true

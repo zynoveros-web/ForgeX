@@ -1,49 +1,59 @@
 # ForgeX implementation status
 
-## Executable preview 0.1.0
+Last reviewed: 2026-12-25
 
-The first implementation milestone adds a .NET 11 command-line host, lexer, parser, interpreter, main() entry point, variables, basic type annotations, arithmetic and comparison expressions, if/else, print/println, project scaffolding, syntax checking, and statement-level debug tracing with variable snapshots.
+> This file describes the development branch's implemented behavior. Roadmap entries and proposed examples are not proof that a feature works.
 
-Example:
+## Executable preview
 
-~~~fgx
-fn main() {
-    let name: String = "ForgeX"
-    println("Hello from " + name)
-    if 1 < 2 {
-        println("The interpreter is running.")
-    }
-}
-~~~
+Current CLI version: **0.2.0-preview.1**.
 
-## Commands
+Implemented:
+- .NET 11 CLI host and shared core library.
+- Lexer and parser for the current preview grammar.
+- Interpreter with a main() entry point.
+- let immutable bindings and var mutable bindings.
+- Basic runtime type annotations for Int, Float32, Float64, String, Bool, and Null.
+- Numeric arithmetic, comparisons, equality, unary ! and -.
+- String concatenation, if/else, print, and println.
+- CLI commands: new, run, check, debug, doctor, version, and help.
+- Statement-level debug trace with variable snapshots.
+- Five dependency-light smoke tests.
 
-- fgx new MyApp
-- fgx run main.fgx
-- fgx check main.fgx
-- fgx debug main.fgx
-- fgx doctor
-- fgx version
-- fgx help
+## Windows Studio prototype
 
-## Explicit limitations
+The development branch contains a Windows Forms editor prototype with .fgx open/save, drag-and-drop, Run, output/error display, and statement/variable trace. It is not a stable IDE. Breakpoints, pause/continue, call-stack navigation, and live variable watches are not implemented.
 
-This is an interpreter preview, not yet a native-code compiler. Type annotations are checked during execution, not by a complete static type checker. The current debugger traces statements and variable snapshots; it does not yet provide breakpoints, call-stack navigation, or a graphical debugger.
+## Not implemented
 
-The Windows Studio prototype is now in the development branch: editor, `.fgx` open/save, Run, and statement/variable trace. It still requires successful Windows CI and packaged-install testing. Breakpoints, pause/continue, call-stack navigation, watches, package manager, native code generation, module system, full standard library, and web/mobile/game targets are not included yet.
+- Function parameters, general function calls, and typed return values.
+- General lexical scopes and closures.
+- Loops, arrays, indexing, structs, enums, generics, and modules.
+- Complete static type-checking phase.
+- Bytecode VM, native code generation, and optimization.
+- Package manager and lockfile.
+- Formatter, linter, test discovery, and language server.
+- Full debugger controls and complete standard library.
+- WebAssembly, native desktop, Android, iOS, and game backends.
 
-## Build from source
+## Build and test
 
 Requires the .NET 11 SDK.
 
-~~~powershell
+~~~bash
 dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
-dotnet run --project src/ForgeX.Cli -- help
+dotnet run --project tests/ForgeX.SmokeTests/ForgeX.SmokeTests.csproj -c Release
 dotnet run --project src/ForgeX.Cli -- run examples/hello/main.fgx
 ~~~
 
-Publish a self-contained Windows x64 CLI:
+On Windows:
 
 ~~~powershell
-dotnet publish src/ForgeX.Cli/ForgeX.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/win-x64
+dotnet build src/ForgeX.Studio/ForgeX.Studio.csproj -c Release
 ~~~
+
+## Version policy
+
+The CLI version 0.2.0-preview.1 is the current implementation version. "ForgeX 5.0" names the long-term roadmap initiative; it must not be used as the CLI/compiler release number until the corresponding implementation is delivered.
+
+A feature moves from planned to implemented only when code exists, success and failure cases are tested, documentation matches behavior, and CI or reproducible manual validation confirms it.

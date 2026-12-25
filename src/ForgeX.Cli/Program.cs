@@ -13,7 +13,7 @@ try{
  switch(cmd){
  case "version":case "--version":Console.WriteLine($"ForgeX {version}");break;
  case "help":case "--help":Help();break;
- case "doctor":Console.WriteLine($"ForgeX {version}\nOS: {Environment.OSVersion}\n.NET: {Environment.Version}\nCLI: ready\nInterpreter: ready\nStudio: not included in this preview");break;
+ case "doctor":Console.WriteLine($"ForgeX {version}\nOS: {Environment.OSVersion}\n.NET: {Environment.Version}\nCLI: ready\nInterpreter: ready\nStudio: Windows-only prototype");break;
  case "new":if(a.Count<2)throw new ArgumentException("Usage: fgx new <project-name>");NewProject(a[1]);break;
  case "run":case "check":case "debug":
   if(a.Count<2)throw new ArgumentException($"Usage: fgx {cmd} <file.fgx>");
@@ -27,7 +27,7 @@ try{
 }catch(OperationCanceledException){Console.WriteLine("Debug session stopped.");}
 catch(Exception e) when(e is ForgeXException or IOException or UnauthorizedAccessException or ArgumentException){Console.Error.WriteLine($"ForgeX: {e.Message}");Environment.ExitCode=1;}
 static void Help()=>Console.WriteLine("""
-ForgeX 0.1 preview
+ForgeX 0.2 preview
   fgx new <name>       Create a starter project
   fgx run <file.fgx>   Execute a source file
   fgx check <file.fgx> Parse and validate source

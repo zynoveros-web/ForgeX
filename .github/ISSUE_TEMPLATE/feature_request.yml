@@ -1,0 +1,31 @@
+name: Feature proposal
+description: Propose a language, runtime, or tooling improvement.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Proposed ForgeX example
+      description: Show a small example of the syntax or CLI experience.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected behavior and edge cases
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and trade-offs
+    validations:
+      required: true

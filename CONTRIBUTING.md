@@ -1,36 +1,56 @@
-# Contributing to FORGEX
+# Contributing to ForgeX
 
-Thanks for your interest in FORGEX! This project is in its language-design and early-foundation stage, so thoughtful feedback is especially valuable.
+Thanks for considering a contribution. ForgeX is an early-stage language and toolchain project. Careful engineering, clear experiments, and honest documentation matter more than adding features quickly.
 
-## Ways to contribute
+## Before you start
 
-- Propose clearer syntax or semantics.
-- Review the language specification.
-- Discuss type-system, ownership, and async design.
-- Prototype lexer, parser, or diagnostic components.
-- Add grammar examples and future conformance tests.
-- Improve documentation and examples.
+1. Read [the language design](docs/LANGUAGE.md).
+2. Read [the implementation status](docs/IMPLEMENTATION.md).
+3. Check the [5.0 roadmap](docs/FORGEX-5-ROADMAP.md).
+4. Search existing issues and pull requests.
 
-## Before opening an issue
+## Good first contributions
 
-Please include:
+- Add a test for a reproducible interpreter bug.
+- Improve an error message or source location.
+- Add a small example that runs on the current interpreter.
+- Improve Termux/Linux setup documentation.
+- Review a syntax rule and explain trade-offs.
+- Improve CI without weakening existing checks.
 
-1. The problem you are trying to solve.
-2. A small FORGEX code example.
-3. The behavior you expect.
-4. Alternatives considered and their trade-offs.
-5. Whether the proposal affects portability, safety, or backwards compatibility.
+## Bug reports
+
+Include the CLI version, OS and architecture, exact command, smallest reproduction, expected and actual behavior, and full error output. For Termux, include Ubuntu PRoot details and dotnet --info. Remove tokens, private paths, and personal information.
+
+## Feature proposals
+
+Explain the problem, who it affects, a small ForgeX code example, expected behavior and edge cases, alternatives, trade-offs, and impact on portability or safety. Large language changes should begin as design discussions.
 
 ## Pull requests
 
 - Keep changes focused.
-- Explain the design reason, not only the implementation.
-- Add or update tests when executable implementation exists.
-- Update `docs/LANGUAGE.md` when changing language semantics.
-- Do not describe proposed or unimplemented functionality as shipped.
+- Add tests for behavior changes and failure cases.
+- Update docs/LANGUAGE.md when semantics change.
+- Update docs/IMPLEMENTATION.md when implementation status changes.
+- Update examples and help text when CLI behavior changes.
+- Run CLI build and smoke tests.
+- Never describe proposed functionality as shipped.
+- Do not include build output, secrets, tokens, or unrelated changes.
 
-## Design principle
+## Local validation
 
-FORGEX should earn its claims through working code, tests, clear documentation, and real platform validation. Smaller verified milestones are better than a large list of promises.
+~~~bash
+dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
+dotnet run --project tests/ForgeX.SmokeTests/ForgeX.SmokeTests.csproj -c Release
+dotnet run --project src/ForgeX.Cli -- run examples/hello/main.fgx
+~~~
 
-By participating, you agree to keep discussion respectful and constructive.
+On Windows, also build the Studio prototype:
+
+~~~powershell
+dotnet build src/ForgeX.Studio/ForgeX.Studio.csproj -c Release
+~~~
+
+Keep the core independent of UI and operating-system-specific projects. Prefer readable code, actionable diagnostics, deterministic behavior, and tested failure cases.
+
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

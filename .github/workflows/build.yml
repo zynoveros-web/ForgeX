@@ -1,58 +1,85 @@
-name: ForgeX build
+name: ForgeX CI
+
 on:
   push:
     branches: [main, "feat/**"]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: forgex-ci-\${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-cli:
+  cli:
+    name: CLI and smoke tests (\${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: \${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install .NET 11
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
       - name: Build CLI
-        run: dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
-      - name: Run sample
+        run: dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj --configuration Release
+      - name: Run hello-world example
         run: dotnet run --project src/ForgeX.Cli --configuration Release -- run examples/hello/main.fgx
-      - name: Run interpreter smoke tests
-        run: dotnet run --project tests/ForgeX.SmokeTests/ForgeX.SmokeTests.csproj -c Release
-  build-windows-studio:
+      - name: Run smoke tests
+        run: dotnet run --project tests/ForgeX.SmokeTests/ForgeX.SmokeTests.csproj --configuration Release
+
+  windows-studio:
+    name: Windows Studio build
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install .NET 11
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - name: Build ForgeX Studio
-        run: dotnet build src/ForgeX.Studio/ForgeX.Studio.csproj -c Release
+      - name: Build Studio
+        run: dotnet build src/ForgeX.Studio/ForgeX.Studio.csproj --configuration Release
       - name: Publish self-contained Windows CLI
         run: dotnet publish src/ForgeX.Cli/ForgeX.Cli.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o artifacts/win-x64
-      - name: Publish self-contained ForgeX Studio
+      - name: Publish self-contained Windows Studio
         run: dotnet publish src/ForgeX.Studio/ForgeX.Studio.csproj -c Release -r win-x64 --self-contained true -o artifacts/win-x64
-      - name: Include Windows uninstaller
+      - name: Include uninstaller
+        shell: pwsh
         run: Copy-Item scripts/uninstall.ps1 artifacts/win-x64/uninstall.ps1
-        shell: pwsh
       - name: Package Windows distribution
-        run: Compress-Archive -Path artifacts/win-x64/* -DestinationPath artifacts/ForgeX-win-x64.zip
         shell: pwsh
-      - uses: actions/upload-artifact@v4
+        run: Compress-Archive -Path artifacts/win-x64/* -DestinationPath artifacts/ForgeX-win-x64.zip
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
         with:
           name: ForgeX-win-x64
           path: artifacts/ForgeX-win-x64.zip
           if-no-files-found: error
 
+  release:
+    name: Publish tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [cli, windows-studio]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows package
+        uses: actions/download-artifact@v4
+        with:
+          name: ForgeX-win-x64
+          path: release-assets
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: artifacts/ForgeX-win-x64.zip
+          files: release-assets/ForgeX-win-x64.zip
