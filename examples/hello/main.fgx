@@ -1,0 +1,7 @@
+fn main() {
+    let language: String = "ForgeX"
+    let year = 2026
+    println("Hello from " + language + "!")
+    println("The first executable ForgeX preview is running.")
+    println("Build year: " + year)
+}

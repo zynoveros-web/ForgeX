@@ -1,211 +1,160 @@
 <div align="center">
-  <img src="assets/forgex-mark.svg" width="112" height="112" alt="FORGEX mark" />
-
-  # FORGEX
-
-  ### One language. Every platform.
-
-  **A strongly typed, compiled-language project exploring one expressive way to build desktop apps, web experiences, mobile software, and games.**
-
-  <p>
-    <a href="#-the-vision">The vision</a> ·
-    <a href="#-language-preview">Language preview</a> ·
-    <a href="docs/LANGUAGE.md">Language design</a> ·
-    <a href="#-roadmap">Roadmap</a> ·
-    <a href="CONTRIBUTING.md">Contribute</a>
-  </p>
-
-  <img src="https://img.shields.io/badge/status-early%20design%20stage-0EA5E9?style=for-the-badge" alt="Early design stage" />
-  <img src="https://img.shields.io/badge/language-specification-in%20progress-8B5CF6?style=for-the-badge" alt="Specification in progress" />
-  <img src="https://img.shields.io/badge/license-not%20selected-yet-64748B?style=for-the-badge" alt="License not selected yet" />
+<img src="assets/forgex-mark.svg" width="104" alt="ForgeX mark"/>
+<h1>FORGEX</h1>
+<h3>One language. A universe to build.</h3>
+<p><strong>A programming language and developer toolchain being built in public.</strong></p>
+<p><a href="docs/FORGEX-5-ROADMAP.md">5.0 Roadmap</a> · <a href="docs/LANGUAGE.md">Language design</a> · <a href="docs/IMPLEMENTATION.md">What works today</a> · <a href="docs/TERMUX.md">Termux guide</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+<img src="https://img.shields.io/badge/status-early%20executable%20preview-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/runtime-.NET%2011-512BD4?style=for-the-badge&logo=dotnet"/>
+<img src="https://img.shields.io/badge/targets-Windows%20%7C%20Linux%20%7C%20Termux-16A34A?style=for-the-badge"/>
 </div>
 
 ---
 
-> **What if one programming language could take you from a tiny button to a complete game — without making every platform feel like a different world?**
+**ForgeX is being built from the ground up: one language, one coherent toolchain, and a long-term ambition to reach desktop, web, mobile, and games.**
 
-FORGEX is an ambitious language-design project built around that question.
-
-The goal is a modern, strongly typed language with a coherent developer experience across **desktop, web, mobile, and games**. The project is being designed in the open: syntax, compiler architecture, runtime, standard library, and tooling will evolve through documented decisions and working prototypes.
+ForgeX is an experimental programming-language project. This development branch contains an executable interpreter preview, a command-line tool, smoke tests, and a Windows desktop editor prototype. The wider compiler, type system, runtime, and platform targets are being developed in stages.
 
 > [!IMPORTANT]
-> **Honest project status:** FORGEX is currently at the language-design / early foundation stage. The syntax below is a proposed design preview, not a claim that a production compiler, runtime, or platform backends already exist. The roadmap tracks what still needs to be implemented.
+> **ForgeX 5.0 is the long-term development initiative, not a shipped compiler release.** The executable CLI currently identifies itself as **0.2.0-preview.1**. This README distinguishes working features from future goals.
 
-## ✦ The vision
-
-| One language | One coherent model |
-| --- | --- |
-| **Strong static typing** | Catch type mistakes before the program runs. |
-| **Modern syntax** | Expressive code with readable structure and less ceremony. |
-| **Multi-target compilation** | A shared language foundation with platform-specific backends. |
-| **Declarative UI** | Describe interfaces and connect them to typed state and events. |
-| **Game development** | Make graphics, input, audio, and scenes first-class design goals. |
-| **Safety by design** | Explore ownership, explicit errors, and controlled platform access. |
-
-### The four target worlds
-
-- **Desktop:** native applications for Windows, Linux, and macOS.
-- **Web:** browser applications using WebAssembly and web-platform integration.
-- **Mobile:** Android and iOS applications through dedicated platform adapters.
-- **Games:** 2D/3D rendering, input, audio, assets, and scene systems.
-
-These are project goals, not currently shipped targets. Each requires real backend work and platform testing.
-
-## ⚡ Language preview
-
-A FORGEX program is intended to use the `.fgx` extension.
-
-### A first program
-
-```rust
-import std.io
-
-fn main() {
-    let message: String = "Hello, FORGEX!"
-    io.println(message)
-}
-```
-
-### A typed function
-
-```rust
-fn calculate_total(price: Float64, quantity: Int) -> Float64 {
-    return price * quantity
-}
-```
-
-### A reactive button
-
-```rust
-import std.ui
-
-app "Counter" {
-    window {
-        title: "My FORGEX App"
-        size: (500, 350)
-
-        state count: Int = 0
-
-        view {
-            alignment: center
-            spacing: 16
-
-            text("Count: {count}")
-
-            button("Increase") {
-                on_click {
-                    count = count + 1
-                }
-            }
-
-            button("Reset") {
-                on_click {
-                    count = 0
-                }
-            }
-        }
-    }
-}
-```
-
-The UI example illustrates the intended language experience. It becomes executable only after the parser, type checker, UI runtime, and platform adapter are implemented.
-
-## 🧠 What we're building
+## The vision
 
 | Area | Direction |
 | --- | --- |
-| **Language front end** | Lexer, parser, AST, name resolution, diagnostics |
-| **Type system** | Static typing, inference, generics, enums, traits |
-| **Safety model** | Ownership and borrowing, explicit error handling |
-| **Compiler** | Typed intermediate representations and optimization |
-| **Backends** | Native compilation and WebAssembly |
-| **Runtime** | Memory/resource model, tasks, events, I/O |
-| **Standard library** | Core, collections, math, files, networking, UI, graphics |
-| **Developer tools** | Formatter, linter, test runner, package manager, language server |
+| Language | Readable syntax, strong static typing, explicit semantics |
+| Compiler | Lexer, parser, semantic analysis, typed IR, backends |
+| Runtime | Predictable execution and portable core APIs |
+| Developer tools | CLI, formatter, test runner, debugger, language server |
+| Desktop | Windows, Linux, macOS adapters |
+| Web | WebAssembly and browser integration |
+| Mobile | Android and iOS adapters |
+| Games | Graphics, input, audio, assets, scene APIs |
 
-For the full design notes and proposed grammar, see **[the language specification](docs/LANGUAGE.md)**.
+These are goals, not claims of current support. A target becomes supported only after implementation and tests exist.
 
-## 🏗️ Architecture direction
+## Try the executable preview
 
-The intended compiler pipeline:
+Requirements: .NET 11 SDK and Git.
 
-```text
+~~~bash
+git clone https://github.com/zynoveros-web/ForgeX.git
+cd ForgeX
+dotnet build src/ForgeX.Cli/ForgeX.Cli.csproj -c Release
+dotnet run --project src/ForgeX.Cli -- run examples/hello/main.fgx
+~~~
+
+Create a project:
+
+~~~bash
+dotnet run --project src/ForgeX.Cli -- new HelloForgeX
+cd HelloForgeX
+dotnet run --project ../src/ForgeX.Cli -- run main.fgx
+~~~
+
+## CLI commands
+
+| Command | Purpose |
+| --- | --- |
+| fgx new <name> | Create a starter project |
+| fgx run <file.fgx> | Execute a source file |
+| fgx check <file.fgx> | Parse and validate source |
+| fgx debug <file.fgx> | Step through statements and inspect variable snapshots |
+| fgx doctor | Display environment information |
+| fgx version | Display CLI version |
+| fgx help | Show commands |
+
+The current preview supports a small language subset: main(), let, var, basic type annotations, strings, booleans, numeric expressions, assignments, if/else, print, and println. Function parameters, general function calls, loops, arrays, modules, and a complete static type checker are not implemented yet.
+
+## Android and Termux
+
+The CLI can be built and used on Android ARM64 through Termux + Ubuntu PRoot. The Windows Forms Studio is not available inside Termux; only the CLI/interpreter is targeted.
+
+~~~bash
+pkg update && pkg upgrade -y
+pkg install git proot-distro -y
+git clone https://github.com/zynoveros-web/ForgeX.git
+cd ForgeX
+bash scripts/install-termux.sh
+~~~
+
+Then run:
+
+~~~bash
+proot-distro login ubuntu
+cd /root/ForgeX
+dotnet run --project src/ForgeX.Cli -- run examples/hello/main.fgx
+~~~
+
+Read [the complete Termux guide](docs/TERMUX.md). This setup is experimental and still needs validation on physical devices.
+
+## Windows Studio
+
+The development branch contains a Windows Forms editor prototype with .fgx open/save, drag-and-drop, Run, and statement/variable trace. It is Windows-only and is not yet a stable IDE. Interactive breakpoints, pause/continue, call-stack navigation, and live watches are not implemented.
+
+## Compiler direction
+
+~~~text
 .fgx source
-    │
-    ▼
- Lexer → Tokens → Parser → AST
-                         │
-                         ▼
-              Name + Type Analysis
-                         │
-                         ▼
-                  Typed HIR / MIR
-                         │
-                         ▼
-                    Optimizer
-                         │
-             ┌───────────┴───────────┐
-             ▼                       ▼
-       Native backend          WebAssembly backend
-             │                       │
-             ▼                       ▼
-       Native targets           Browser host
-```
+    |
+    v
+ Lexer -> Parser -> AST
+                    |
+                    v
+          Semantic analysis
+                    |
+                    v
+            Typed IR / MIR
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      Native              WebAssembly
+      targets               host
+~~~
 
-The exact implementation choices will be validated with small, testable milestones rather than assumed up front.
+This is the intended architecture. The current executable preview implements the lexer, parser, and interpreter portions only.
 
-## 🗺️ Roadmap
+## ForgeX 5.0 initiative
 
-- [ ] **0.1 — Language foundation:** token model, lexer, parser, AST, source diagnostics.
-- [ ] **0.2 — Core language:** variables, functions, expressions, control flow, modules.
-- [ ] **0.3 — Static semantics:** type checking, inference, structs, enums, generics.
-- [ ] **0.4 — First execution:** interpreter or bytecode runtime and standard core library.
-- [ ] **0.5 — Native compilation:** typed IR, native backend, executable examples.
-- [ ] **0.6 — Developer experience:** formatter, tests, language server, debugger foundations.
-- [ ] **0.7 — UI prototype:** typed events, reactive state, first desktop adapter.
-- [ ] **0.8 — Web prototype:** WebAssembly output and browser host.
-- [ ] **0.9 — Mobile and game experiments:** platform adapters and graphics prototypes.
-- [ ] **1.0 — Stability:** compatibility guarantees, documentation, packaging, and release process.
+1. **Language core:** functions, parameters, return values, loops, arrays, lexical scopes.
+2. **Static semantics:** name resolution, type checking, inference, diagnostics.
+3. **Runtime:** stable execution model and portable standard library.
+4. **Developer experience:** formatter, tests, debugger, language-server foundation.
+5. **Portability:** repeatable Windows/Linux builds and experimental Termux workflow.
+6. **Compiler foundations:** bytecode VM and stable intermediate representation.
+7. **Platform experiments:** web, mobile, desktop, and game adapters.
 
-Milestones will be marked complete only when code and tests demonstrate the capability.
+See the [ForgeX 5.0 roadmap](docs/FORGEX-5-ROADMAP.md). Milestones are marked complete only when code and tests prove they work.
 
-## 📁 Repository map
+## Repository map
 
-```text
+~~~text
 ForgeX/
-├── assets/                 # Project branding
-├── docs/
-│   └── LANGUAGE.md         # Language design and specification
-├── examples/
-│   └── counter/
-│       └── main.fgx       # Proposed UI syntax example
-├── README.md
-└── CONTRIBUTING.md
-```
+├── .github/              # CI and community templates
+├── assets/               # Project identity
+├── docs/                 # Language, implementation, roadmap, Termux
+├── examples/             # .fgx examples
+├── scripts/              # Install and maintenance scripts
+├── src/
+│   ├── ForgeX.Core/      # Lexer, parser, interpreter
+│   ├── ForgeX.Cli/        # fgx command-line interface
+│   └── ForgeX.Studio/    # Windows editor prototype
+└── tests/                # Smoke tests
+~~~
 
-As implementation grows, compiler, runtime, backend, standard-library, and tooling crates will be added with clear boundaries.
+## Contributing
 
-## 🤝 Help shape FORGEX
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Focused, tested code, reproducible bug reports, and thoughtful language-design reviews are welcome.
 
-FORGEX is being designed in public. Useful contributions include:
+## Status and licensing
 
-- Reviewing syntax and language ergonomics.
-- Challenging type-system and ownership decisions.
-- Prototyping lexer/parser components.
-- Writing grammar and conformance tests.
-- Exploring compiler backends and runtime design.
-- Improving examples and documentation.
+- Experimental preview; breaking changes are expected.
+- No production compiler or stable ABI is promised.
+- Windows Studio is a prototype.
+- Web, mobile, game, package-manager, and native-code-generation targets are roadmap work.
+- Check for a LICENSE file before redistributing or incorporating ForgeX. A public repository is not automatically licensed for reuse.
 
-Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**. If you have a proposal, open an issue with the problem, alternatives, and trade-offs — not just a feature name.
-
-## 🔭 Follow the build
-
-If the idea interests you, **⭐ star the repository** to follow its progress, watch for milestone updates, or open an issue with a thoughtful proposal.
+⭐ Star the repository to follow progress. Open an issue with a reproducible bug or a thoughtful proposal.
 
 **FORGEX — Build boldly. Type safely. Reach everywhere.**
-
----
-
-<div align="center">
-  <sub>Designed in the open by <a href="https://github.com/zynoveros-web">zynoveros-web</a>.</sub>
-</div>
