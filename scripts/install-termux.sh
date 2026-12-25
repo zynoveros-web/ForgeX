@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -Eeuo pipefail
 
-if [[ -z "\${PREFIX:-}" || ! -d "$PREFIX" ]]; then
+if [[ -z "$PREFIX" || ! -d "$PREFIX" ]]; then
   echo "Run this script inside Termux, not inside Ubuntu or a regular Linux shell."
   exit 1
 fi
@@ -31,7 +31,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y ca-certificates curl git software-properties-common
 
-if ! command -v dotnet >/dev/null 2>&1 || ! dotnet --list-sdks | grep -q "^11\\."; then
+if ! command -v dotnet >/dev/null 2>&1 || ! dotnet --list-sdks | grep -q "^11[.]"; then
   add-apt-repository -y ppa:dotnet/backports
   apt-get update
   apt-get install -y dotnet-sdk-11.0
